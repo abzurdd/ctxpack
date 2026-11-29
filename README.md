@@ -60,6 +60,7 @@ npm install -g ctxpack
 | :--- | :--- | :--- | :--- |
 | `--output <file>` | `-o` | Write context to a destination file | `stdout` |
 | `--format <type>` | `-f` | Output format: `markdown`, `xml`, or `json` | `markdown` |
+| `--template <file>` | | Custom wrapper for Markdown output | |
 | `--xml` | | Shortcut for `--format xml` (optimized for Claude) | `false` |
 | `--json` | | Shortcut for `--format json` | `false` |
 | `--copy` | `-c` | Copy output directly to system clipboard | `false` |
@@ -73,6 +74,16 @@ npm install -g ctxpack
 | `--help` | `-h` | Display help screen | |
 
 ---
+
+### Custom Markdown wrapper
+
+Use `ctxpack . --template custom-prompt.hbs` to place the scanned files
+inside a plain UTF-8 prompt. The supported placeholders are
+`{{directory_tree}}`, `{{files}}` (Markdown file blocks), and
+`{{total_tokens}}` (the existing Claude token estimate for those files).
+Placeholders are replaced literally. The scanner still applies its normal
+filters, and the template itself is left out of the file blocks.
+
 
 ## 🔒 Built-in Security Guardrails
 
