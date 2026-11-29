@@ -17,6 +17,7 @@ USAGE:
 OPTIONS:
   -o, --output <file>     Write bundled prompt to specified output file
   -f, --format <format>   Output format: "markdown" (default), "xml" (Claude optimized), or "json"
+  --template <file>      Use a plain-text Markdown wrapper with named placeholders
   --xml                   Shortcut for --format xml
   --json                  Shortcut for --format json
   -i, --ignore <list>     Comma-separated custom ignore patterns (e.g. "*.test.js,docs")
@@ -81,6 +82,10 @@ function parseArgs(args) {
       options.output = args[++i];
     } else if (arg === '-f' || arg === '--format') {
       options.format = args[++i];
+    } else if (arg === '--template') {
+      const filename = args[++i];
+      if (!filename || filename.startsWith('-')) throw new Error('--template needs a file path.');
+      options.templatePath = path.resolve(filename);
     } else if (arg === '--xml') {
       options.format = 'xml';
     } else if (arg === '--json') {
@@ -109,9 +114,9 @@ function parseArgs(args) {
 }
 
 function run() {
-  const options = parseArgs(process.argv.slice(2));
-
   try {
+    const options = parseArgs(process.argv.slice(2));
+    if (options.templatePath) options.template = fs.readFileSync(options.templatePath, "utf8");
     const result = pack(options.targetDir, options);
 
     if (result.warnings.length > 0) {
